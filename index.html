@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignKit — Free Email Signature Generator for Gmail, Outlook & Apple Mail</title>
+<meta name="description" content="Create a professional email signature for Gmail, Outlook and Apple Mail in 60 seconds. Free, no account, runs in your browser. Pro removes branding and unlocks templates, CTA buttons and team signatures.">
+<link rel="canonical" href="https://relyweb.github.io/signkit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SignKit — Professional email signatures in 60 seconds">
+<meta property="og:description" content="Free email signature generator for Gmail, Outlook & Apple Mail. No account. No install.">
+<meta property="og:url" content="https://relyweb.github.io/signkit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SignKit — Email signatures in 60 seconds">
+<meta name="twitter:description" content="Free email signature generator. No account required.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is SignKit free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free plan includes 2 templates and a small 'Made with SignKit' link. Pro ($5/mo or $29/yr) removes branding and unlocks 6 templates, CTA buttons, booking links and team mode."}},
+{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Your details are never uploaded to our servers."}},
+{"@type":"Question","name":"Does it work with Gmail, Outlook and Apple Mail?","acceptedAnswer":{"@type":"Answer","text":"Yes. Signatures use email-safe, table-based HTML with inline styles that render in Gmail, Outlook (desktop and web) and Apple Mail."}},
+{"@type":"Question","name":"How do I add my photo?","acceptedAnswer":{"@type":"Answer","text":"Paste a public image URL (for example your LinkedIn photo or an image hosted on your website). Email clients load images from URLs, not uploads."}},
+{"@type":"Question","name":"How does Pro activation work?","acceptedAnswer":{"@type":"Answer","text":"After purchase you receive a license key by email. Paste it into 'Enter license key' and Pro unlocks instantly in that browser."}}
+]}
+</script>
+<style>
+:root{--c:#2563eb;--ink:#0f172a;--mut:#64748b;--bg:#f8fafc;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--c)}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}nav a{margin-left:18px;text-decoration:none;color:var(--mut)}
+.hero{text-align:center;padding:56px 0 24px}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 12px;line-height:1.15}.hero p{color:var(--mut);font-size:19px;margin:0 auto 20px;max-width:640px}
+.btn{display:inline-block;background:var(--c);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--c);border:1px solid var(--c)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;padding:24px 0 48px}
+@media(max-width:800px){.tool{grid-template-columns:1fr}nav a:not(.getpro){display:none}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:14px;font-weight:600;margin:8px 0 3px}input,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+input[type=color]{height:40px;padding:2px}input:disabled{background:#f1f5f9}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.sticky{position:sticky;top:16px;align-self:start}
+#templates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tpl{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit}
+.tpl[aria-pressed=true]{border-color:var(--c);background:#eff6ff;color:var(--c);font-weight:700}.tpl small{color:#b45309;font-weight:700}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.06);overflow-x:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}#toast{min-height:24px;color:#15803d;font-weight:600}
+#htmlOut{height:120px;font:12px monospace}
+section{padding:44px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.box{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.box h3{margin-top:0}.price{font-size:34px;font-weight:800}.price small{font-size:15px;color:var(--mut);font-weight:500}
+.pro{border:2px solid var(--c);background:#fff}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}
+footer{padding:28px 0;color:var(--mut);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">SignKit</a><nav><a href="#install">Install</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="getpro" href="#">Get Pro</a></nav></div></header>
+<main>
+<div class="wrap hero">
+  <h1>Professional email signatures in 60 seconds</h1>
+  <p>For Gmail, Outlook &amp; Apple Mail. No account, no install — everything runs in your browser. Free forever; pay only to remove branding.</p>
+  <a class="btn" href="#tool">Create my signature</a>
+</div>
+
+<div class="wrap tool" id="tool">
+  <form id="form" aria-label="Signature details" onsubmit="return false">
+    <fieldset><legend>You</legend>
+      <div class="grid2">
+        <div><label for="name">Full name</label><input id="name" value="Jane Cooper" autocomplete="name"></div>
+        <div><label for="title">Job title</label><input id="title" value="Realtor" autocomplete="organization-title"></div>
+      </div>
+      <label for="company">Company</label><input id="company" value="Cooper Homes" autocomplete="organization">
+      <div class="grid2">
+        <div><label for="phone">Phone</label><input id="phone" type="tel" value="+1 555 010 2030" autocomplete="tel"></div>
+        <div><label for="email">Email</label><input id="email" type="email" value="jane@cooperhomes.com" autocomplete="email"></div>
+      </div>
+      <label for="website">Website</label><input id="website" type="url" value="https://cooperhomes.com" autocomplete="url">
+      <label for="photo">Photo URL (optional)</label><input id="photo" type="url" placeholder="https://.../photo.jpg">
+      <label for="color">Accent color</label><input id="color" type="color" value="#2563eb">
+    </fieldset>
+    <fieldset><legend>Social</legend>
+      <label for="linkedin">LinkedIn URL</label><input id="linkedin" type="url" value="https://linkedin.com/in/">
+      <label for="x">X URL</label><input id="x" type="url">
+      <label for="instagram">Instagram URL</label><input id="instagram" type="url">
+    </fieldset>
+    <fieldset><legend>Pro extras</legend>
+      <label for="booking">Booking link (Calendly, Cal.com…)</label><input id="booking" class="pro-only" type="url" disabled>
+      <div class="grid2">
+        <div><label for="ctaText">CTA button text</label><input id="ctaText" class="pro-only" placeholder="Get a free valuation" disabled></div>
+        <div><label for="ctaUrl">CTA button URL</label><input id="ctaUrl" class="pro-only" type="url" disabled></div>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="sticky">
+    <div id="templates" role="group" aria-label="Templates"></div>
+    <div class="card"><div id="preview" aria-label="Signature preview"></div></div>
+    <div class="actions">
+      <button class="btn" id="copyRich" type="button">Copy signature</button>
+      <button class="btn alt" id="copyHtml" type="button">Copy HTML</button>
+      <a class="btn alt getpro" href="#">Get Pro</a>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <textarea id="htmlOut" hidden aria-label="Signature HTML"></textarea>
+    <p id="proStatus" style="color:var(--mut);font-size:14px"></p>
+    <form id="licenseForm" style="display:flex;gap:8px;align-items:end">
+      <div style="flex:1"><label for="licenseKey">Enter license key</label><input id="licenseKey" autocomplete="off" placeholder="XXXXXXXX-XXXX-..."></div>
+      <button class="btn alt" type="submit">Activate</button>
+    </form>
+    <div id="team" hidden>
+      <fieldset style="margin-top:16px"><legend>Team mode</legend>
+        <label for="csv">Paste CSV: name,title,email,phone (one per line)</label>
+        <textarea id="csv" rows="5" placeholder="Jane Cooper,Realtor,jane@co.com,+1 555 0101&#10;Sam Lee,Broker,sam@co.com,+1 555 0102"></textarea>
+        <p style="font-size:13px;color:var(--mut)">Uses the current template, company, website, socials and color.</p>
+        <button class="btn" id="teamBtn" type="button">Generate &amp; download HTML</button>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<section id="install"><div class="wrap">
+  <h2>Install your signature</h2>
+  <div class="cols">
+    <div class="box"><h3>Gmail</h3><ol><li>Click <b>Copy signature</b>.</li><li>Gmail → gear icon → <b>See all settings</b>.</li><li>General → Signature → <b>Create new</b>.</li><li>Paste (Ctrl/Cmd+V) and <b>Save changes</b> at the bottom.</li></ol></div>
+    <div class="box"><h3>Outlook</h3><ol><li>Click <b>Copy signature</b>.</li><li>Outlook web/new Outlook: Settings → Mail → <b>Compose and reply</b>. Desktop: File → Options → Mail → <b>Signatures</b>.</li><li>Create a new signature and paste.</li><li>Save and set it as default.</li></ol></div>
+    <div class="box"><h3>Apple Mail</h3><ol><li>Click <b>Copy signature</b>.</li><li>Mail → Settings → <b>Signatures</b> → <b>+</b>.</li><li>Uncheck "Always match my default message font".</li><li>Paste into the signature box. Close settings.</li></ol></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <div class="cols">
+    <div class="box"><h3>Free</h3><div class="price">$0</div><ul><li>2 templates</li><li>Live preview</li><li>Copy for Gmail, Outlook, Apple Mail</li><li>Small "Made with SignKit" link</li></ul><a class="btn alt" href="#tool">Start free</a></div>
+    <div class="box pro"><h3>Pro</h3><div class="price">$5<small>/mo</small> or $29<small>/yr</small></div><ul><li>6 templates</li><li>No SignKit branding</li><li>CTA button &amp; banner</li><li>Booking link</li><li>Team mode: CSV → all signatures in one file</li></ul><a class="btn getpro" href="#">Get Pro</a></div>
+  </div>
+  <p style="color:var(--mut)">WiseStamp and Newoldstamp charge $6–10/month. SignKit needs no account and stores nothing on a server.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Is SignKit free?</summary><p>Yes. The free plan includes 2 templates and a small "Made with SignKit" link. Pro ($5/mo or $29/yr) removes branding and unlocks 6 templates, CTA buttons, booking links and team mode.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. Everything runs in your browser. Your details are never uploaded to our servers.</p></details>
+  <details><summary>Does it work with Gmail, Outlook and Apple Mail?</summary><p>Yes. Signatures use email-safe, table-based HTML with inline styles that render in Gmail, Outlook (desktop and web) and Apple Mail.</p></details>
+  <details><summary>How do I add my photo?</summary><p>Paste a public image URL (for example an image hosted on your website). Email clients load images from URLs, not uploads.</p></details>
+  <details><summary>How does Pro activation work?</summary><p>After purchase you receive a license key by email. Paste it into "Enter license key" and Pro unlocks instantly in that browser.</p></details>
+</div></section>
+</main>
+<footer>SignKit — free email signature generator. Made for small businesses, realtors and freelancers.</footer>
+<script src="app.js"></script>
+</body>
+</html>
