@@ -36,3 +36,7 @@ Updates: commit and push to `main`.
 
 ## Local
 Open `index.html` in a browser, or `python3 -m http.server`. Check: `node --check app.js`.
+
+## Required: lock licenses to your store
+In `app.js` set `CONFIG.storeId` to your Lemon Squeezy store ID (Settings → Stores, numeric). Until it's set, a valid license key from *any* Lemon Squeezy store unlocks Pro.
+Stored keys are re-checked weekly, so a cancelled or expired subscription loses Pro automatically.

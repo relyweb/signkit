@@ -2,6 +2,8 @@
 const CONFIG = {
   checkoutUrl: "https://YOURSTORE.lemonsqueezy.com/buy/REPLACE",
   validateUrl: "https://api.lemonsqueezy.com/v1/licenses/validate",
+  // Your Lemon Squeezy store ID (Settings → Stores). Without it, ANY store's valid key unlocks Pro.
+  storeId: 0,
   siteUrl: "https://relyweb.github.io/signkit/",
   storageKey: "signkit_license",
 };
@@ -132,7 +134,7 @@ async function activate(e) {
   try {
     const res = await fetch(CONFIG.validateUrl, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ license_key: key }) });
     const j = await res.json();
-    if (j.valid === true) { localStorage.setItem(CONFIG.storageKey, key); toast("Pro unlocked!"); update(); }
+    if (licenseOk(j)) { localStorage.setItem(CONFIG.storageKey, key); toast("Pro unlocked!"); update(); }
     else toast("That license key is not valid.");
   } catch { toast("Could not reach the license server. Try again."); }
 }
@@ -166,3 +168,16 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".getpro").forEach((a) => (a.href = CONFIG.checkoutUrl));
   update();
 });
+
+// ---- license guard ----
+function licenseOk(j) { return j.valid === true && (!CONFIG.storeId || j.meta?.store_id === CONFIG.storeId); }
+// Re-check the stored key weekly so cancelled/expired subscriptions lose Pro. Network errors keep Pro.
+(async () => {
+  const key = localStorage.getItem(CONFIG.storageKey), stamp = "signkit_lic_checked";
+  if (!key || Date.now() - (+localStorage.getItem(stamp) || 0) < 7 * 864e5) return;
+  try {
+    const j = await (await fetch(CONFIG.validateUrl, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ license_key: key }) })).json();
+    if (licenseOk(j)) localStorage.setItem(stamp, Date.now());
+    else if ("valid" in j) { localStorage.removeItem(CONFIG.storageKey); location.reload(); }
+  } catch {}
+})();
